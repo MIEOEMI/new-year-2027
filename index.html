@@ -3,28 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 新年快乐 · 跨年倒计时</title>
-<meta name="description" content="2027 新年快乐！旧岁千般皆如意，新年万事定称心。">
+<title>2027 新年快乐 · 跨年祝福</title>
+<meta name="description" content="2027 新年快乐！愿所念皆如愿，所行皆坦途；所遇皆温柔，所求皆有得。">
 <meta name="theme-color" content="#05071a">
 <meta property="og:title" content="2027 新年快乐">
-<meta property="og:description" content="旧岁千般皆如意，新年万事定称心。">
+<meta property="og:description" content="愿所念皆如愿，所行皆坦途；所遇皆温柔，所求皆有得。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1030'/%3E%3Cg stroke='%23ffd68a' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M32 9v11M32 44v11M9 32h11M44 32h11M15.5 15.5l7.8 7.8M40.7 40.7l7.8 7.8M48.5 15.5l-7.8 7.8M23.3 40.7l-7.8 7.8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff3cf'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --ink: #f7f2e8;
-    --muted: rgba(247, 242, 232, .58);
+    --muted: rgba(247, 242, 232, .6);
     --gold: #ffd68a;
-    --gold-strong: #ffb347;
-    --glass: rgba(255, 255, 255, .045);
-    --line: rgba(255, 214, 138, .20);
+    --gold-soft: rgba(255, 214, 138, .78);
+    --line: rgba(255, 214, 138, .24);
   }
   html, body { height: 100%; }
   body {
-    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
     color: var(--ink);
     background:
-      radial-gradient(120% 85% at 50% 100%, #431f56 0%, #231a4e 30%, #10133a 58%, #05071a 100%);
+      radial-gradient(115% 78% at 50% 108%, #6a2f52 0%, #42204f 20%, #211a49 46%, #0c1032 74%, #05071a 100%);
     min-height: 100svh;
     overflow-x: hidden;
     position: relative;
@@ -34,7 +33,7 @@
   }
 
   /* ---------- background layers ---------- */
-  .stars, .horizon, #fw { position: fixed; inset: 0; pointer-events: none; }
+  .stars, .horizon, .lanterns, #fw { position: fixed; inset: 0; pointer-events: none; }
   .stars { z-index: 0; overflow: hidden; }
   .stars i {
     position: absolute;
@@ -52,65 +51,110 @@
   .horizon {
     z-index: 0;
     background:
-      radial-gradient(55% 90% at 50% 108%, rgba(255, 150, 70, .22), rgba(255, 110, 100, .07) 48%, transparent 74%),
-      radial-gradient(85% 40% at 50% 100%, rgba(120, 70, 190, .20), transparent 70%);
+      radial-gradient(55% 88% at 50% 108%, rgba(255, 150, 70, .24), rgba(255, 110, 100, .07) 48%, transparent 74%),
+      radial-gradient(85% 42% at 50% 100%, rgba(130, 76, 200, .22), transparent 70%);
+  }
+  .lanterns { z-index: 0; overflow: hidden; }
+  .lanterns i {
+    position: absolute;
+    left: var(--x);
+    bottom: -7vh;
+    width: var(--w);
+    height: calc(var(--w) * 1.3);
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    background: radial-gradient(65% 72% at 50% 66%, #fff3cf 0%, #ffc463 42%, #e97a24 78%, #a84512 100%);
+    box-shadow: 0 0 14px 4px rgba(255, 170, 80, .30), 0 0 48px 12px rgba(255, 140, 60, .12);
+    opacity: 0;
+    animation: lantern var(--dur) linear var(--delay) infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes lantern {
+    0%   { transform: translate3d(0, 0, 0) rotate(-2deg); opacity: 0; }
+    10%  { opacity: var(--op); }
+    50%  { transform: translate3d(var(--drift), -52vh, 0) rotate(2deg); }
+    90%  { opacity: var(--op); }
+    100% { transform: translate3d(calc(var(--drift) * -0.4), -120vh, 0) rotate(-1deg); opacity: 0; }
   }
   #fw { z-index: 1; }
 
+  /* thin greeting-card frame */
+  .frame {
+    position: fixed; inset: 18px; z-index: 2;
+    border: 1px solid rgba(255, 214, 138, .11);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .frame b {
+    position: absolute; width: 22px; height: 22px;
+    border: 1px solid rgba(255, 214, 138, .48);
+  }
+  .frame b:nth-child(1) { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+  .frame b:nth-child(2) { top: -1px; right: -1px; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+  .frame b:nth-child(3) { bottom: -1px; left: -1px; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
+  .frame b:nth-child(4) { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+
   /* ---------- content ---------- */
   main {
-    position: relative; z-index: 2;
+    position: relative; z-index: 3;
     min-height: 100svh;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     text-align: center;
-    padding: 44px 20px 56px;
+    padding: 46px 22px 54px;
   }
-  .stage {
-    display: flex; flex-direction: column; align-items: center;
-    animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) both;
-  }
+  .stage { display: flex; flex-direction: column; align-items: center; width: 100%; }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+  #pre { animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+  #post { display: none; }
+  body.celebrate #pre { display: none; }
+  body.celebrate #post { display: flex; }
+  body.celebrate #post > * { animation: rise .95s cubic-bezier(.2, .7, .2, 1) both; }
+  body.celebrate #post > *:nth-child(1) { animation-delay: .05s; }
+  body.celebrate #post > *:nth-child(2) { animation-delay: .12s; }
+  body.celebrate #post > *:nth-child(3) { animation-delay: .2s; }
+  body.celebrate #post > *:nth-child(4) { animation-delay: .28s; }
+  body.celebrate #post > *:nth-child(5) { animation-delay: .36s; }
+  body.celebrate #post > *:nth-child(6) { animation-delay: .58s; }
+  body.celebrate #post > *:nth-child(7) { animation-delay: .68s; }
 
   .eyebrow {
     font-size: 12px;
     letter-spacing: .46em;
     padding-left: .46em;
-    color: rgba(255, 214, 138, .78);
-    margin-bottom: 18px;
-    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 16px;
   }
   .eyebrow .dot { color: rgba(255, 214, 138, .45); margin: 0 .2em; }
 
   h1.gold {
-    font-size: clamp(42px, 8.6vw, 92px);
+    font-size: clamp(40px, 8vw, 86px);
     font-weight: 700;
-    letter-spacing: .14em;
-    padding-left: .14em;
+    letter-spacing: .16em;
+    padding-left: .16em;
     line-height: 1.12;
-    background: linear-gradient(180deg, #fffbe9 0%, #ffe7ae 36%, #ffbe57 64%, #d98a2b 100%);
+    background: linear-gradient(180deg, #fffdf4 0%, #ffeaba 34%, #ffc266 62%, #d0862a 100%);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 26px rgba(255, 190, 90, .26));
   }
 
   .ornament {
-    display: flex; align-items: center; gap: 12px;
-    margin: 22px 0 6px;
-    color: rgba(255, 214, 138, .6);
+    display: flex; align-items: center; gap: 14px;
+    margin: 18px 0 4px;
+    color: rgba(255, 214, 138, .62);
     font-size: 12px;
   }
   .ornament::before, .ornament::after {
-    content: ""; width: 54px; height: 1px;
+    content: ""; width: 52px; height: 1px;
     background: linear-gradient(90deg, transparent, rgba(255, 214, 138, .55));
   }
   .ornament::after { transform: scaleX(-1); }
 
   .sub {
-    margin-top: 26px;
+    margin-top: 22px;
     font-size: 14px; letter-spacing: .32em; padding-left: .32em;
     color: var(--muted);
   }
@@ -121,27 +165,27 @@
     align-items: flex-start;
     justify-content: center;
     gap: clamp(10px, 3.4vw, 34px);
-    margin: 18px 0 8px;
+    margin: 14px 0 6px;
   }
   .unit {
     display: flex; flex-direction: column; align-items: center;
-    min-width: clamp(58px, 15vw, 104px);
+    min-width: clamp(58px, 15vw, 100px);
   }
   .unit[hidden] { display: none; }
   .num {
     font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
     font-variant-numeric: tabular-nums;
-    font-size: clamp(42px, 10.5vw, 92px);
+    font-size: clamp(40px, 10vw, 86px);
     font-weight: 600;
     line-height: 1;
     letter-spacing: .02em;
-    background: linear-gradient(180deg, #fffbe9 0%, #ffe7ae 38%, #ffbe57 68%, #d98a2b 100%);
+    background: linear-gradient(180deg, #fffdf4 0%, #ffeaba 38%, #ffc266 68%, #d0862a 100%);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 16px rgba(255, 190, 90, .22));
   }
   .label {
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 12px; letter-spacing: .5em; padding-left: .5em;
     color: var(--muted);
   }
@@ -150,31 +194,100 @@
     margin-top: 20px;
     font-size: clamp(15px, 2.2vw, 18px);
     line-height: 2;
-    letter-spacing: .12em;
-    color: rgba(247, 242, 232, .86);
+    letter-spacing: .14em;
+    color: rgba(247, 242, 232, .88);
     text-shadow: 0 0 18px rgba(255, 190, 90, .12);
   }
 
-  .card {
-    margin-top: 26px;
-    padding: 20px 26px;
-    border-radius: 18px;
-    background: var(--glass);
-    border: 1px solid var(--line);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    font-size: clamp(14px, 2vw, 16px);
-    line-height: 2.05;
-    letter-spacing: .06em;
-    color: rgba(247, 242, 232, .88);
-    max-width: 560px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+  /* ---------- celebration ---------- */
+  .year {
+    font-family: Georgia, "Times New Roman", serif;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(82px, 20vw, 196px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: .04em;
+    margin: 2px 0 6px;
+    background: linear-gradient(180deg, #fffdf4 0%, #ffeaba 32%, #ffc266 62%, #cb7d20 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 38px rgba(255, 180, 80, .36));
+    animation: glowpulse 3.4s ease-in-out infinite !important;
   }
-  .card b { color: var(--gold); font-weight: 600; }
-  .card .small { display: block; margin-top: 8px; font-size: 12.5px; letter-spacing: .12em; color: var(--muted); }
+  @keyframes glowpulse {
+    0%, 100% { filter: drop-shadow(0 0 28px rgba(255, 180, 80, .26)); }
+    50% { filter: drop-shadow(0 0 50px rgba(255, 180, 80, .48)); }
+  }
+
+  .card {
+    position: relative;
+    margin-top: 20px;
+    width: min(92vw, 560px);
+    padding: 24px 28px 22px;
+    border-radius: 20px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, .088), rgba(255, 255, 255, .026) 62%);
+    border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  .card::before {
+    content: "";
+    position: absolute; inset: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 214, 138, .15);
+    pointer-events: none;
+  }
+  .card-top {
+    font-size: 11px;
+    letter-spacing: .4em; padding-left: .4em;
+    color: rgba(255, 214, 138, .82);
+    margin-bottom: 14px;
+  }
+  .card-main {
+    font-size: clamp(15.5px, 2.1vw, 18px);
+    line-height: 2.05;
+    letter-spacing: .08em;
+    color: rgba(247, 242, 232, .95);
+  }
+  .card-main em {
+    font-style: normal;
+    font-weight: 600;
+    background: linear-gradient(180deg, #fff9e6 0%, #ffe3a6 46%, #ffbf5e 86%, #e39b3e 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(255, 190, 90, .18));
+  }
+  .card-sub {
+    margin-top: 13px;
+    font-size: clamp(12.5px, 1.7vw, 13.5px);
+    letter-spacing: .18em; padding-left: .18em;
+    color: rgba(247, 242, 232, .62);
+  }
+  .card-sign {
+    margin-top: 16px;
+    font-size: clamp(12px, 1.6vw, 13px);
+    letter-spacing: .2em; padding-left: .2em;
+    color: rgba(255, 214, 138, .72);
+  }
+  .seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 16px;
+    width: 38px; height: 40px;
+    border-radius: 7px;
+    background: linear-gradient(160deg, #c2402f, #9c2a1f);
+    color: #fff3e2;
+    font-size: 13px;
+    writing-mode: vertical-rl;
+    letter-spacing: 2px;
+    text-orientation: upright;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 240, 225, .5), 0 4px 14px rgba(0, 0, 0, .28);
+    transform: rotate(-4deg);
+    opacity: .95;
+  }
 
   .hint {
-    margin-top: 34px;
+    margin-top: 30px;
     font-size: 12px;
     letter-spacing: .26em; padding-left: .26em;
     color: rgba(247, 242, 232, .42);
@@ -184,48 +297,43 @@
     0%, 100% { opacity: .45; }
     50% { opacity: .95; }
   }
-
-  /* celebration stage */
-  #post { display: none; }
-  body.celebrate #pre { display: none; }
-  body.celebrate #post { display: flex; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
-  .year {
-    font-family: Georgia, "Times New Roman", serif;
-    font-variant-numeric: tabular-nums;
-    font-size: clamp(84px, 20vw, 200px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: .04em;
-    margin: 6px 0 8px;
-    background: linear-gradient(180deg, #fffbe9 0%, #ffe7ae 34%, #ffbe57 64%, #c97a1f 100%);
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 40px rgba(255, 180, 80, .38));
-    animation: glowpulse 3.2s ease-in-out infinite;
-  }
-  @keyframes glowpulse {
-    0%, 100% { filter: drop-shadow(0 0 30px rgba(255, 180, 80, .28)); }
-    50% { filter: drop-shadow(0 0 52px rgba(255, 180, 80, .5)); }
+  .foot {
+    margin-top: 26px;
+    font-size: 10.5px;
+    letter-spacing: .42em; padding-left: .42em;
+    color: rgba(247, 242, 232, .3);
   }
 
   @media (max-width: 480px) {
-    .card { padding: 16px 16px; }
+    .frame { inset: 10px; }
+    .frame b { width: 16px; height: 16px; }
+    main { padding: 34px 16px 40px; }
+    .card { padding: 20px 16px 18px; }
+    .card-top { letter-spacing: .3em; }
     .wish { letter-spacing: .08em; }
-    .ornament::before, .ornament::after { width: 36px; }
+    .ornament::before, .ornament::after { width: 34px; }
+    .hint { margin-top: 22px; }
+    .foot { margin-top: 18px; }
   }
-  @media (max-height: 620px) {
-    main { padding: 28px 16px 40px; }
-    .hint { margin-top: 18px; }
+  @media (max-height: 640px) {
+    main { padding: 26px 16px 30px; }
+    .card { padding: 16px 18px 14px; margin-top: 12px; }
+    .hint { margin-top: 14px; }
+    .foot { margin-top: 10px; }
+    .seal { margin-top: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .stars i, .hint, .year { animation: none; }
+    .stars i, .hint, .year, .lanterns i { animation: none !important; }
+    .lanterns i { opacity: .35; }
   }
 </style>
 </head>
 <body>
   <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="horizon" aria-hidden="true"></div>
+  <div class="lanterns" id="lanterns" aria-hidden="true"></div>
   <canvas id="fw" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 
   <main>
     <!-- ================= BEFORE MIDNIGHT ================= -->
@@ -244,6 +352,7 @@
 
       <p class="wish">旧岁千般皆如意<br>新年万事定称心</p>
       <p class="hint">轻点屏幕，放一朵烟花</p>
+      <p class="foot">2026 — 2027 · HAPPY NEW YEAR</p>
     </section>
 
     <!-- ================= AFTER MIDNIGHT ================= -->
@@ -251,13 +360,20 @@
       <div class="eyebrow">2027<span class="dot">·</span>丁未羊年</div>
       <div class="year">2027</div>
       <h1 class="gold">新年快乐</h1>
-      <p class="card">
-        主人，新年快乐！<br>
-        愿你在 2027：<b>所念皆如愿，所行皆坦途</b>；<br>
-        有酒有肉有朋友，无病无灾无闲愁。
-        <span class="small">— 每一朵烟花，都是写给你的祝福 —</span>
-      </p>
+      <div class="ornament">✦</div>
+      <div class="card">
+        <div class="card-top">TO · 打开这份祝福的你</div>
+        <p class="card-main">
+          愿你在 2027 年<br>
+          <em>所念皆如愿，所行皆坦途</em><br>
+          <em>所遇皆温柔，所求皆有得</em>
+        </p>
+        <p class="card-sub">有酒有肉有朋友 · 无病无灾无闲愁</p>
+        <p class="card-sign">每一朵烟花，都是写给你的祝福</p>
+        <span class="seal" aria-hidden="true">贺岁</span>
+      </div>
       <p class="hint">轻点屏幕，继续放烟花</p>
+      <p class="foot">2026 — 2027 · HAPPY NEW YEAR</p>
     </section>
   </main>
 
@@ -278,11 +394,28 @@
       const s = document.createElement('i');
       const size = rand(1, 2.4).toFixed(1);
       s.style.cssText =
-        `left:${rand(0, 100).toFixed(2)}%;top:${rand(0, 78).toFixed(2)}%;` +
+        `left:${rand(0, 100).toFixed(2)}%;top:${rand(0, 76).toFixed(2)}%;` +
         `--s:${size}px;--d:${rand(2.4, 5.5).toFixed(2)}s;--delay:${rand(0, 4).toFixed(2)}s`;
       frag.appendChild(s);
     }
     starLayer.appendChild(frag);
+  })();
+
+  /* ---------------- sky lanterns ---------------- */
+  const lanternLayer = document.getElementById('lanterns');
+  (function makeLanterns() {
+    const n = window.innerWidth < 600 ? 6 : 9;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const l = document.createElement('i');
+      const w = rand(9, 16);
+      l.style.cssText =
+        `--x:${rand(4, 92).toFixed(1)}%;--w:${w.toFixed(1)}px;` +
+        `--dur:${rand(36, 64).toFixed(0)}s;--delay:${(-rand(0, 62)).toFixed(0)}s;` +
+        `--drift:${rand(-64, 64).toFixed(0)}px;--op:${rand(.32, .68).toFixed(2)}`;
+      frag.appendChild(l);
+    }
+    lanternLayer.appendChild(frag);
   })();
 
   /* ---------------- fireworks ---------------- */
