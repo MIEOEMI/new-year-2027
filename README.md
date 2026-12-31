@@ -8,4 +8,6 @@
 
 在线地址：<https://2027.keluna.xyz>
 
+朋友圈贺卡版：<https://2027.keluna.xyz/card/>（可一键保存 1080×1440 贺卡图片）
+
 镜像：<https://mieoemi.github.io/new-year-2027/> · <https://new-year-2027-29w.pages.dev/>
