@@ -6,9 +6,9 @@
 <title>2027 新年快乐 · 跨年倒计时</title>
 <meta name="description" content="2027 新年快乐！旧岁千般皆如意，新年万事定称心。">
 <meta name="theme-color" content="#05071a">
-<meta property="og:title" content="2027 新年快乐 🎆">
+<meta property="og:title" content="2027 新年快乐">
 <meta property="og:description" content="旧岁千般皆如意，新年万事定称心。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎆%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1030'/%3E%3Cg stroke='%23ffd68a' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M32 9v11M32 44v11M9 32h11M44 32h11M15.5 15.5l7.8 7.8M40.7 40.7l7.8 7.8M48.5 15.5l-7.8 7.8M23.3 40.7l-7.8 7.8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff3cf'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -252,7 +252,7 @@
       <div class="year">2027</div>
       <h1 class="gold">新年快乐</h1>
       <p class="card">
-        主人，新年快乐！🎆<br>
+        主人，新年快乐！<br>
         愿你在 2027：<b>所念皆如愿，所行皆坦途</b>；<br>
         有酒有肉有朋友，无病无灾无闲愁。
         <span class="small">— 每一朵烟花，都是写给你的祝福 —</span>
@@ -372,11 +372,11 @@
       r.y += r.vy * dt;
       r.frames += dt;
 
-      const tx = r.x - r.vx * 7 * dt;
-      const ty = r.y - r.vy * 7 * dt;
+      const tx = r.x - r.vx * 5.5 * dt;
+      const ty = r.y - r.vy * 5.5 * dt;
       const grad = ctx.createLinearGradient(tx, ty, r.x, r.y);
-      grad.addColorStop(0, `hsla(${r.hue}, 100%, 70%, 0)`);
-      grad.addColorStop(1, `hsla(${r.hue}, 100%, 82%, 0.95)`);
+      grad.addColorStop(0, `hsla(${r.hue}, 100%, 62%, 0)`);
+      grad.addColorStop(1, `hsla(${r.hue}, 100%, 74%, 0.9)`);
       ctx.strokeStyle = grad;
       ctx.lineWidth = 2.1;
       ctx.beginPath();
@@ -384,7 +384,7 @@
       ctx.lineTo(r.x, r.y);
       ctx.stroke();
 
-      ctx.fillStyle = `hsla(${r.hue}, 100%, 90%, 1)`;
+      ctx.fillStyle = `hsla(${r.hue}, 100%, 85%, 1)`;
       ctx.beginPath();
       ctx.arc(r.x, r.y, 1.9, 0, Math.PI * 2);
       ctx.fill();
@@ -500,7 +500,7 @@
     celebrating = true;
     clearTimeout(timer);
     document.body.classList.add('celebrate');
-    document.title = '🎆 2027 新年快乐！';
+    document.title = '2027 新年快乐！';
     // opening barrage
     for (let i = 0; i < 7; i++) {
       setTimeout(() => launch(rand(W * 0.08, W * 0.92), rand(H * 0.1, H * 0.46)), i * 170);
@@ -519,7 +519,7 @@
     document.body.classList.add('celebrate');
     celebrating = true;
     done = true;
-    document.title = '🎆 2027 新年快乐！';
+    document.title = '2027 新年快乐！';
   } else {
     tick();
     setTimeout(() => {
